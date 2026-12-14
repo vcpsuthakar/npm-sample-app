@@ -1,0 +1,22 @@
+name: CI Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: [".github/workflows/ci-release.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ci-release:
+    uses: vcpsuthakar/reuse-devops-workflows/.github/workflows/c-release.yml@v1
+    with:
+      technology: npm
+      package-manager: npm
+      node-version: "20"
+      app-name: payment-service
+      dry-run: ${{ github.event_name == 'pull_request' }}
+    secrets: inherit

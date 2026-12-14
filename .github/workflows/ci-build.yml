@@ -1,0 +1,16 @@
+name: CI Build
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci-build:
+    uses: vcpsuthakar/reuse-devops-workflows/.github/workflows/ci-build.yml@v1
+    with:
+      technology: npm
+      package-manager: npm
+      node-version: "20"
+      app-name: payment-service
+      sonar-project-key: vcpsuthakar_npm-sample-app
+    secrets: inherit
